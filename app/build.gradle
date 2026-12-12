@@ -1,0 +1,13 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.fitfuel.tracker'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.fitfuel.tracker'
+        minSdk 26
+        targetSdk 34
+        versionCode 60
+        versionName '6.0'
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
