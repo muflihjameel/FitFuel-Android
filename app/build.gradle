@@ -6,8 +6,20 @@ android {
         applicationId 'com.fitfuel.tracker'
         minSdk 26
         targetSdk 34
-        versionCode 60
-        versionName '6.0'
+        versionCode 70
+        versionName '7.0'
+    }
+    signingConfigs {
+        stable {
+            storeFile file(System.getenv('FITFUEL_KEYSTORE_PATH') ?: 'missing-signing-key.p12')
+            storePassword System.getenv('FITFUEL_KEYSTORE_PASSWORD')
+            keyAlias 'fitfuel'
+            keyPassword System.getenv('FITFUEL_KEYSTORE_PASSWORD')
+            storeType 'PKCS12'
+        }
+    }
+    buildTypes {
+        debug { signingConfig signingConfigs.stable }
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
